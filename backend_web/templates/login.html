@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>校园资产管理系统 - 登录</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="manifest" href="/static/manifest.json">
+  <link rel="apple-touch-icon" href="/static/icons/icon-192.png">
+</head>
+<body>
+  <div class="login-wrap">
+    <div class="login-card">
+      <h1>校园资产管理系统</h1>
+      <p class="sub">请选择身份并登录</p >
+      <div class="role-group" id="roleGroup">
+        <div class="role-option active" data-role="student">学生</div>
+        <div class="role-option" data-role="teacher">教师</div>
+        <div class="role-option" data-role="admin">管理员</div>
+      </div>
+      <form id="loginForm">
+        <div class="field">
+          <label>账号</label>
+          <input type="text" id="account" placeholder="请输入账号" autocomplete="username">
+        </div>
+        <div class="field">
+          <label>密码</label>
+          <input type="password" id="password" placeholder="请输入密码" autocomplete="current-password">
+        </div>
+        <button type="submit" class="login-btn">登 录</button>
+        <div class="login-msg" id="loginMsg"></div>
+      </form>
+      <div class="login-hint">
+        演示账号（密码均为 123456）：<br>
+        学生：student01 ｜ 教师：teacher01 ｜ 管理员：admin
+      </div>
+    </div>
+  </div>
+  <script src="/static/js/login.js"></script>
+<script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("/static/sw.js").catch(() => {});
+  }
+</script>
+</body>
+</html>

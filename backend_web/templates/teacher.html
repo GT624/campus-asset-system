@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>教师端 - 校园资产管理系统</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="manifest" href="/static/manifest.json">
+  <link rel="apple-touch-icon" href="/static/icons/icon-192.png">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">校园资产管理系统 · 教师端</div>
+    <div class="user-box">
+      <span class="user-name">您好，{{ name }}</span>
+      <button class="btn-logout" onclick="location.href='/logout'">退出登录</button>
+    </div>
+  </header>
+  <div class="container">
+    <h2 class="page-title">资产与场地查询</h2>
+    <p class="page-sub">可查询公共资产、实验器材、教室、实验室的借用与损坏状态；可借用空闲未损坏的对象，也可对损坏对象提交报修。</p >
+    <div class="tabs" id="tabs">
+      <button class="tab-btn active" data-tab="asset">公共资产</button>
+      <button class="tab-btn" data-tab="equipment">实验器材</button>
+      <button class="tab-btn" data-tab="classroom">教室</button>
+      <button class="tab-btn" data-tab="lab">实验室</button>
+    </div>
+    <div class="toolbar">
+      <select id="filterSelect"><option value="all">全部状态</option></select>
+      <input type="text" id="searchInput" placeholder="输入关键词搜索名称 / 位置 / 编号…">
+    </div>
+    <div class="table-card">
+      <table>
+        <thead id="tableHead"></thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+      <div class="empty" id="emptyTip" style="display:none;">暂无符合条件的记录</div>
+    </div>
+  </div>
+  <!-- 报修弹窗 -->
+  <div class="modal-mask" id="repairModal">
+    <div class="modal">
+      <h3>损坏物品报修登记</h3>
+      <div class="field">
+        <label>报修对象</label>
+        <input type="text" id="repairTarget" disabled>
+      </div>
+      <div class="field">
+        <label>损坏等级</label>
+        <select id="repairLevel">
+          <option value="">请选择维修 / 更换</option>
+          <option value="维修">维修</option>
+          <option value="更换">更换</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>损坏描述（选填）</label>
+        <textarea id="repairRemark" placeholder="请简要描述损坏情况"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-cancel" id="repairCancel">取消</button>
+        <button class="btn btn-primary" id="repairSubmit">提交报修</button>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script>window.PANEL_ROLE = "teacher";</script>
+  <script src="/static/js/panel.js"></script>
+<script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("/static/sw.js").catch(() => {});
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>管理员端 - 校园资产管理系统</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="manifest" href="/static/manifest.json">
+  <link rel="apple-touch-icon" href="/static/icons/icon-192.png">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">校园资产管理系统 · 管理员端</div>
+    <div class="user-box">
+      <span class="user-name">您好，{{ name }}</span>
+      <button class="btn-logout" onclick="location.href='/logout'">退出登录</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <h2 class="page-title">资产与场地总览</h2>
+    <p class="page-sub">查看各类器材、教室、实验室的借出情况与损坏状态。</p>
+
+    <div class="stat-grid" id="statGrid"></div>
+
+    <div class="tabs" id="tabs">
+      <button class="tab-btn active" data-tab="classroom">教室借用</button>
+      <button class="tab-btn" data-tab="lab">实验室借用</button>
+      <button class="tab-btn" data-tab="equipment">实验器材</button>
+      <button class="tab-btn" data-tab="asset">公共资产</button>
+    </div>
+
+    <div class="toolbar">
+      <select id="filterSelect">
+        <option value="all">全部状态</option>
+      </select>
+      <input type="text" id="searchInput" placeholder="输入关键词搜索名称 / 位置 / 编号…">
+    </div>
+
+    <div class="table-card">
+      <table>
+        <thead id="tableHead"></thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+      <div class="empty" id="emptyTip" style="display:none;">暂无符合条件的记录</div>
+    </div>
+  </div>
+
+  <script src="/static/js/admin.js"></script>
+<script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("/static/sw.js").catch(() => {});
+  }
+</script>
+</body>
+</html>
